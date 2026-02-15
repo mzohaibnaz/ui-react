@@ -19,7 +19,7 @@ export const Header = ({
   variant,
 }: headerProps) => {
   return (
-    <div className={cn(headerVariants({ variant, size, bordered, elevated, sticky, className }))}>
+    <div className={cn(headerVariants({ variant, size, bordered, elevated, sticky }), className)}>
       {logo && <div>{logo}</div>}
       {actions && <div>{actions}</div>}
     </div>

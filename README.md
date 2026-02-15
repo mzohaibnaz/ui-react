@@ -2,12 +2,12 @@
 
 React adapter for **ui-core**.
 
-This package:
 - Renders React components
 - Uses Tailwind tokens from ui-core
-- Provides `AnimatorMotion` to apply motion tokens
+- Uses TypeScript variant inference
+- Provides `AnimatorMotion` for motion tokens
 
-Core repo:
+Core:
 https://github.com/mzohaibnaz/ui-core
 
 ---
@@ -28,9 +28,13 @@ Example Button implementation:
 
 ```tsx
 import { buttonVariants } from "@mzohaibnaz/ui-core/components/button"
-import { cn } from "@mzohaibnaz/ui-core/utils"
+import { cn, type VariantProps } from "@mzohaibnaz/ui-core/utils"
 
-export function Button({ className, variant, size, ...props }) {
+export type buttonProps = {
+  className?: string
+} & VariantProps<typeof buttonVariants>
+
+export function Button({ variant, size, className, ...props }: buttonProps) {
   return (
     <button
       className={cn(buttonVariants({ variant, size }), className)}
@@ -40,8 +44,9 @@ export function Button({ className, variant, size, ...props }) {
 }
 ```
 
-- Styling comes from **ui-core**
-- React layer only handles rendering and props
+**Key idea**
+- Styles & types come from ui-core
+- React layer handles rendering only
 
 ---
 
@@ -57,9 +62,7 @@ import { Button } from "@mzohaibnaz/ui-react"
 
 ---
 
-# Motion
-
-Motion is applied using **AnimatorMotion**.
+## Motion
 
 ```tsx
 import { Button, AnimatorMotion } from "@mzohaibnaz/ui-react"
